@@ -15,6 +15,12 @@ module.exports = babelJest.createTransformer({
     ],
   ],
   plugins: [
+    // babel-preset-umi pins @babel/plugin-transform-destructuring@7.4.4, which
+    // rewrites a destructuring `catch` parameter without registering a scope
+    // binding; @babel/plugin-transform-regenerator 7.29.17+ then emits an
+    // undeclared identifier (`_ref = _context.v`). Tracking:
+    // https://github.com/babel/babel/issues/18828
+    require.resolve('./registerCatchParamBinding'),
     [
       require.resolve('babel-plugin-module-resolver'),
       {
