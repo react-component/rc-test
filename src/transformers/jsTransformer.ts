@@ -8,9 +8,13 @@ module.exports = babelJest.createTransformer({
   presets: [
     [
       require.resolve('@babel/preset-env'),
-      // Tests always run on the Node that executes them, so there is no need
-      // to down-level to browser targets.
-      { targets: { node: 'current' }, modules: 'commonjs' },
+      {
+        targets: { node: 'current' },
+        // Let babel-jest tell preset-env whether native import() is available.
+        modules: 'auto',
+        // Keep the legacy preset's block scoping behavior for downstream suites.
+        include: ['transform-block-scoping'],
+      },
     ],
     require.resolve('@babel/preset-typescript'),
     require.resolve('@babel/preset-react'),
