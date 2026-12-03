@@ -1,6 +1,6 @@
 {
   "name": "rc-test",
-  "version": "7.1.3",
+  "version": "7.1.4",
   "description": "🧪 Shared Jest workflow and test runner for rc-component packages.",
   "keywords": [
     "react",
