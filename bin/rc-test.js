@@ -2,6 +2,7 @@
 
 const yParser = require("yargs-parser");
 const args = yParser(process.argv.slice(2), {
+  boolean: ["watchAll", "watch-all"],
   alias: {
     watch: ["w"],
     version: ["v"],
